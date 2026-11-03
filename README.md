@@ -15,7 +15,7 @@ pip install recaptcha-password-check-helpers
 ```
 
 ### Requirements
-- Python 3.8+
+- Python 3.9+
 - Standard OpenSSL runtime shared library (`libcrypto`, pre-installed on standard Linux distributions and macOS). No C compilers or development header packages are required.
 
 ## Usage

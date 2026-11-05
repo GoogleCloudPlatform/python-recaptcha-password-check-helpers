@@ -40,6 +40,11 @@ class TestEmailAddress(absltest.TestCase):
     self.assertTrue(email.is_valid())
     self.assertEqual(email.get_user(), "user+tag")
 
+  def test_email_with_multiple_at_signs_splits_at_last_at(self):
+    email = EmailAddress("te@st@mail.com")
+    self.assertTrue(email.is_valid())
+    self.assertEqual(email.get_user(), "te@st")
+
   def test_empty_string(self):
     email = EmailAddress("")
     self.assertFalse(email.is_valid())

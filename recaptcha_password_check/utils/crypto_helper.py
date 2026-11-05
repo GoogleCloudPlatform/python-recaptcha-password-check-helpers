@@ -63,11 +63,18 @@ def hash_username_password_pair(
     except Exception as e:
         raise MessageStrippingException("Computing the password hash failed.", e)
 
+
+_ASCII_LOWER_TRANS = str.maketrans(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "abcdefghijklmnopqrstuvwxyz",
+)
+
+
 def canonicalize_username(username: str) -> str:
-    email = EmailAddress(username)
-    if email.is_valid():
-        username = email.get_user()
-    return username.replace(".", "").lower()
+  email = EmailAddress(username)
+  if email.is_valid():
+    username = email.get_user()
+  return username.replace(".", "").translate(_ASCII_LOWER_TRANS)
 
 def bucketize_username(canonicalized_username: str, prefix_length: int) -> bytes:
     hashed = hash_username(canonicalized_username)

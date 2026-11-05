@@ -49,9 +49,22 @@ class TestCryptoHelper(absltest.TestCase):
   def test_canonicalize_username_uppercase(self):
     self.assertEqual(crypto_helper.canonicalize_username("Test"), "test")
 
+  def test_canonicalize_username_international_chars_not_lowercased(self):
+    self.assertEqual(crypto_helper.canonicalize_username("Öl"), "Öl")
+
   def test_canonicalize_username_dots_stripped(self):
     self.assertEqual(
         crypto_helper.canonicalize_username("test.test"), "testtest"
+    )
+
+  def test_canonicalize_username_multiple_dots_stripped(self):
+    self.assertEqual(
+        crypto_helper.canonicalize_username("a.b.c@example.com"), "abc"
+    )
+
+  def test_canonicalize_username_multiple_at_signs(self):
+    self.assertEqual(
+        crypto_helper.canonicalize_username("te@st@mail.com"), "te@st"
     )
 
   def test_canonicalize_username_host_stripped(self):

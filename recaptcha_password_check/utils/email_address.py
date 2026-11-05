@@ -16,18 +16,18 @@
 
 
 class EmailAddress:
-    """Simple utility class to extract a username from an email address."""
+  """Simple utility class to extract a username from an email address."""
 
-    def __init__(self, email_address: str):
-        self._email_address = email_address
-        self._is_valid = "@" in email_address
-        if self._is_valid:
-            self._username = email_address.split("@", 1)[0]
-        else:
-            self._username = email_address
+  def __init__(self, email_address: str):
+    self._email_address = email_address
+    self._is_valid = "@" in email_address
+    if self._is_valid:
+      self._username = email_address.rsplit("@", 1)[0]
+    else:
+      self._username = email_address
 
-    def is_valid(self) -> bool:
-        return self._is_valid
+  def is_valid(self) -> bool:
+    return self._is_valid
 
-    def get_user(self) -> str:
-        return self._username
+  def get_user(self) -> str:
+    return self._username

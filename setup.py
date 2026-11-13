@@ -36,6 +36,11 @@ setup(
     author_email="no-reply@google.com",
     url="https://github.com/GoogleCloudPlatform/python-recaptcha-password-check-helpers",
     packages=find_packages(exclude=["*tests*"]),
+    py_modules=["ssl_util_build"],
+    package_data={
+        "recaptcha_password_check.encryption": ["*.c", "*.h"],
+    },
+    include_package_data=True,
     install_requires=[
         "cffi>=1.15.0",
     ],

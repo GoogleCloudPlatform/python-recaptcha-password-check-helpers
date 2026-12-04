@@ -17,6 +17,8 @@
 import unittest as absltest
 from recaptcha_password_check.utils import crypto_helper
 from recaptcha_password_check.utils.bc_scrypt_generator import BCScryptGenerator
+from recaptcha_password_check.utils.message_stripping_exception import MessageStrippingException
+from recaptcha_password_check.utils.scrypt_generator import ScryptGenerator
 from recaptcha_password_check.utils.sensitive_string import SensitiveString
 
 
@@ -86,6 +88,29 @@ class TestCryptoHelper(absltest.TestCase):
   def test_bucketize_username(self):
     bucket = crypto_helper.bucketize_username("leakedusername", 26)
     self.assertEqual(bucket, bytes([0xCE, 0x8C, 0x59, 0xC0]))
+
+  def test_hash_username_password_pair_suppresses_exception_context(self):
+    class FailingScryptGenerator(ScryptGenerator):
+
+      def generate(
+          self,
+          password,
+          salt,
+          cpu_mem_cost,
+          block_size,
+          parallelization,
+          desired_key_length,
+      ):
+        msg = "secret_password_in_error"
+        raise ValueError(msg)
+
+    with self.assertRaises(MessageStrippingException) as ctx:
+      crypto_helper.hash_username_password_pair(
+          "jonsnow", SensitiveString("Targaryen"), FailingScryptGenerator()
+      )
+    self.assertNotIn("secret_password_in_error", str(ctx.exception))
+    self.assertIsNone(ctx.exception.__cause__)
+    self.assertTrue(ctx.exception.__suppress_context__)
 
 
 if __name__ == "__main__":

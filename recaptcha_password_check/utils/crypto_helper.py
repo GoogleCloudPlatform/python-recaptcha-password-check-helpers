@@ -61,7 +61,7 @@ def hash_username_password_pair(
             SCRYPT_PASSWORD_HASH_KEY_LENGTH,
         )
     except Exception as e:
-        raise MessageStrippingException("Computing the password hash failed.", e)
+        raise MessageStrippingException("Computing the password hash failed.", e) from None
 
 
 _ASCII_LOWER_TRANS = str.maketrans(

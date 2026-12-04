@@ -16,7 +16,7 @@ pip install recaptcha-password-check-helpers
 
 ### Requirements
 - Python 3.9+
-- Standard OpenSSL runtime shared library (`libcrypto`, pre-installed on standard Linux distributions and macOS). No C compilers or development header packages are required.
+- A C compiler (`gcc` or `clang`), Python development headers (e.g. `python3-dev`), and OpenSSL development headers (`libcrypto`, e.g. `libssl-dev` on Debian/Ubuntu or `openssl` via Homebrew on macOS) to build the CFFI extension when installing from source.
 
 ## Usage
 
@@ -24,7 +24,7 @@ The library uses `asyncio` for non-blocking execution of cryptographic operation
 
 ```python
 import asyncio
-from recaptcha_password_check.password_check_verifier import PasswordCheckVerifier
+from recaptcha_password_check import PasswordCheckVerifier
 
 async def check_password():
     # 1. Create a verifier instance
